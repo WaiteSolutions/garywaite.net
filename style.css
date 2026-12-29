@@ -172,9 +172,6 @@ footer {
   margin-top: auto;
   padding-top: 0.75rem;
   border-top: 1px dashed var(--faint);
-  display: flex;
-  justify-content: space-between;
-  gap: 1ch;
   font-size: 0.8125rem;
   color: var(--dim);
 }
@@ -186,7 +183,6 @@ footer {
   opacity: 0.6;
 }
 .skyline .windows { fill: var(--bg); }
-footer .src { align-self: flex-start; white-space: nowrap; }
 
 ::selection { background: var(--key); color: var(--bg); }
 
