@@ -82,8 +82,6 @@ main {
   display: flex;
   flex-direction: column;
   gap: clamp(1.25rem, 4vh, 2.25rem);
-  /* Leave room for the skyline above the footer on short screens. */
-  padding-bottom: max(0px, 2rem - 4vh);
 }
 
 .whois {
@@ -147,14 +145,36 @@ a {
   text-underline-offset: 0.2em;
 }
 a:hover, a:focus-visible { text-decoration: underline; }
-a:focus-visible {
+a:focus-visible, .copy-email:focus-visible {
   outline: 2px solid var(--key);
   outline-offset: 3px;
   border-radius: 1px;
 }
 
 section[aria-labelledby="contact"] p { text-wrap: balance; }
-.mailto { margin-top: 0.75rem; }
+.mailto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1ch;
+  margin-top: 0.5rem;
+}
+.mailto p { overflow-wrap: anywhere; }
+.copy-email {
+  padding: 0;
+  min-width: 10ch;
+  min-height: 44px;
+  background: transparent;
+  border: 0;
+  color: var(--dim);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+.copy-email::before { content: "["; }
+.copy-email::after { content: "]"; }
+.copy-email:hover, .copy-email:focus-visible, .copy-email.done { color: var(--key); }
+.copy-status { color: var(--dim); font-size: 0.8125rem; }
 .mailto a { text-shadow: 0 0 10px rgba(127, 224, 168, 0.35); }
 
 .skip {
@@ -168,24 +188,26 @@ section[aria-labelledby="contact"] p { text-wrap: balance; }
 .skip:focus { top: 1rem; }
 
 footer {
-  position: relative;
   margin-top: auto;
-  padding-top: 0.75rem;
-  border-top: 1px dashed var(--faint);
   font-size: 0.8125rem;
   color: var(--dim);
 }
 .skyline {
-  position: absolute;
-  bottom: 100%;
-  left: 0;
+  display: block;
+  max-width: 100%;
+  height: auto;
   color: var(--key);
-  opacity: 0.6;
+  opacity: 0.8;
 }
-.skyline .windows { fill: var(--bg); }
+.skyline .shade { fill: var(--bg); }
+footer p {
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--faint);
+}
 
 ::selection { background: var(--key); color: var(--bg); }
 
+@media (max-width: 22em) { .mail-command { display: none; } }
 @media (min-width: 40em) { body { font-size: 1rem; } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -199,7 +221,7 @@ footer {
 
 @media print {
   :root { color-scheme: light; --bg: #fff; --ink: #000; --head: #000; --dim: #000; --key: #000; }
-  body::before, body::after, .cursor, .skip, .hash, .skyline { display: none; }
+  body::before, body::after, .cursor, .skip, .hash, .copy-email, .copy-status, .skyline { display: none; }
   body { max-width: none; min-height: 0; padding: 0; }
   h1 { text-shadow: none; }
   a[href^="mailto:"]::after, a[href^="http"]::after { content: " (" attr(href) ")"; }
