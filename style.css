@@ -23,7 +23,8 @@ body {
   padding: clamp(1.25rem, 5vh, 3.5rem) 1.25rem 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: clamp(1.25rem, 4vh, 2.5rem);
+  --page-gap: clamp(1.25rem, 4vh, 2.5rem);
+  gap: var(--page-gap);
   font: 400 0.9375rem/1.65 var(--mono);
   font-variant-ligatures: none;
   color: var(--ink);
@@ -151,7 +152,8 @@ a:focus-visible, .copy-email:focus-visible {
   border-radius: 1px;
 }
 
-section[aria-labelledby="contact"] p { text-wrap: balance; }
+#contact + .hash { display: none; }
+section[aria-labelledby="contact"] > p { text-wrap: balance; }
 .mailto {
   display: flex;
   flex-wrap: wrap;
@@ -162,7 +164,7 @@ section[aria-labelledby="contact"] p { text-wrap: balance; }
 .mailto p { overflow-wrap: anywhere; }
 .copy-email {
   padding: 0;
-  min-width: 10ch;
+  min-width: 10.5ch;
   min-height: 44px;
   background: transparent;
   border: 0;
@@ -175,7 +177,10 @@ section[aria-labelledby="contact"] p { text-wrap: balance; }
 .copy-email::after { content: "]"; }
 .copy-email:hover, .copy-email:focus-visible, .copy-email.done { color: var(--key); }
 .copy-status { color: var(--dim); font-size: 0.8125rem; }
-.mailto a { text-shadow: 0 0 10px rgba(127, 224, 168, 0.35); }
+.mailto a {
+  font-size: 1rem;
+  text-shadow: 0 0 8px rgba(127, 224, 168, 0.18);
+}
 
 .skip {
   position: absolute;
@@ -189,6 +194,8 @@ section[aria-labelledby="contact"] p { text-wrap: balance; }
 
 footer {
   margin-top: auto;
+  /* Keep at least 40px between the contact controls and the skyline. */
+  padding-top: calc(2.5rem - var(--page-gap));
   font-size: 0.8125rem;
   color: var(--dim);
 }
@@ -200,15 +207,32 @@ footer {
   opacity: 0.8;
 }
 .skyline .shade { fill: var(--bg); }
+.skyline .windows { fill: var(--head); opacity: 0.8; }
+
+/* Light the windows once, leaving a still skyline. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @keyframes lights-on { from { opacity: 0; } }
+  .windows path { animation: lights-on 0.75s ease-out 0.5s backwards; }
+  .windows path:nth-child(2) { animation-delay: 1.15s; }
+  .windows path:nth-child(3) { animation-delay: 2.1s; }
+}
+
 footer p {
+  letter-spacing: 0.05em;
   padding-top: 0.75rem;
   border-top: 1px dashed var(--faint);
 }
 
 ::selection { background: var(--key); color: var(--bg); }
 
-@media (max-width: 22em) { .mail-command { display: none; } }
-@media (min-width: 40em) { body { font-size: 1rem; } }
+@media (max-width: 23em) {
+  .mail-command { display: none; }
+  .mailto a { font-size: inherit; }
+}
+@media (min-width: 40em) {
+  body { font-size: 1rem; }
+  .mailto a { font-size: 1.0625rem; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .cursor { animation: none; }
