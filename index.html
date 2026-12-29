@@ -33,9 +33,10 @@
 <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css?v=99f88de5">
+<link rel="stylesheet" href="/style.css?v=dd8dc3ad">
 <script src="/decode.js" defer></script>
 <script src="/copy-email.js" defer></script>
+<script src="/whois.js?v=9892bb75" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -57,7 +58,20 @@
 
 <main id="main" tabindex="-1">
   <div class="hero">
-    <p class="whois"><span class="ps">$</span> whois g.waite<span class="cursor" aria-hidden="true"></span></p>
+    <details class="whois">
+      <summary><span class="ps" aria-hidden="true">$</span> <span class="command">whois g.waite</span><span class="verbose" aria-hidden="true"> --verbose</span><span class="cursor" aria-hidden="true"></span><span class="sr-only"> — Gary Waite’s signature</span></summary>
+      <div class="signature">
+        <svg aria-hidden="true" width="45" height="27" viewBox="0 0 15 9" fill="currentColor" shape-rendering="crispEdges">
+          <path d="M1 0h5v1H2v1H1v5h1v1h3V5H3V4h3v5H1V8H0V1h1z"/>
+          <path d="M8 0h1v7h1V6h1V4h1v2h1v1h1V0h1v8h-1v1h-1V8h-1V7h-1v1h-1v1H9V8H8z"/>
+        </svg>
+        <div>
+          <strong>Gary Waite</strong>
+          <p>Dallas, TX<span class="local-time"></span></p>
+          <p class="bits"><span class="sr-only">Initials in binary, GW</span><span aria-hidden="true">01000111 01010111</span></p>
+        </div>
+      </div>
+    </details>
     <h1 data-decode>g.waite</h1>
     <p class="lede">Based in Dallas. I build digital properties from the domain name up.</p>
   </div>

@@ -88,7 +88,40 @@ main {
 .whois {
   font-size: 0.8125rem;
   color: var(--dim);
-  margin-bottom: 0.75rem;
+  /* Keep the prompt in place while giving it a full touch target. */
+  margin: -0.6875rem 0 0.0625rem;
+}
+.whois summary {
+  display: block;
+  width: fit-content;
+  padding-block: 0.6875rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+.whois summary::-webkit-details-marker { display: none; }
+.command {
+  text-decoration: underline dotted var(--hash);
+  text-underline-offset: 0.3em;
+}
+.whois summary:hover, .whois summary:focus-visible, .whois[open] summary { color: var(--key); }
+.whois:not([open]) .verbose { display: none; }
+.whois[open] .cursor { animation: none; }
+.signature {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-left: 1rem;
+  border-left: 1px solid var(--key);
+  margin: 0.25rem 0 1.25rem;
+  overflow-wrap: anywhere;
+}
+.signature svg { color: var(--key); flex: none; }
+.signature strong { color: var(--head); }
+.local-time { white-space: nowrap; }
+.bits { color: var(--key); letter-spacing: 0.1em; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  @keyframes reveal-signature { from { opacity: 0; } }
+  .whois[open] .signature { animation: reveal-signature 180ms ease-out; }
 }
 .ps { color: var(--key); }
 
@@ -146,7 +179,7 @@ a {
   text-underline-offset: 0.2em;
 }
 a:hover, a:focus-visible { text-decoration: underline; }
-a:focus-visible, .copy-email:focus-visible {
+a:focus-visible, .copy-email:focus-visible, .whois summary:focus-visible {
   outline: 2px solid var(--key);
   outline-offset: 3px;
   border-radius: 1px;
@@ -225,7 +258,13 @@ footer p {
 
 ::selection { background: var(--key); color: var(--bg); }
 
+@media (max-width: 40em) {
+  .lede, .log li { text-wrap: balance; overflow-wrap: anywhere; }
+  .log { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 23em) {
+  .signature { gap: 0.75rem; padding-left: 0.75rem; }
+  .hash { display: none; }
   .mail-command { display: none; }
   .mailto a { font-size: inherit; }
 }
@@ -245,8 +284,9 @@ footer p {
 
 @media print {
   :root { color-scheme: light; --bg: #fff; --ink: #000; --head: #000; --dim: #000; --key: #000; }
-  body::before, body::after, .cursor, .skip, .hash, .copy-email, .copy-status, .skyline { display: none; }
+  body::before, body::after, .cursor, .skip, .hash, .copy-email, .copy-status, .skyline, .signature, .verbose { display: none; }
   body { max-width: none; min-height: 0; padding: 0; }
+  .command { text-decoration: none; }
   h1 { text-shadow: none; }
   a[href^="mailto:"]::after, a[href^="http"]::after { content: " (" attr(href) ")"; }
 }
