@@ -1,13 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
-  <style>
-    @media (prefers-color-scheme: dark) {
-      rect { fill: #7fe0a8; }
-      path { fill: #0a0c0a; stroke: #0a0c0a; stroke-width: .375; }
-    }
-  </style>
+  <title>Gary Waite — Lone Star</title>
+  <style>@media (prefers-color-scheme:dark){rect{fill:#7fe0a8}path{fill:#0a0c0a}}</style>
   <rect width="16" height="16" rx="3" fill="#0a0c0a"/>
-  <g fill="#7fe0a8" shape-rendering="crispEdges">
-    <path d="M2 4H7V5H3V6H2V10H3V11H6V9H4V8H7V12H2V11H1V5H2Z"/>
-    <path d="M8 4H9V10H10V9H11V7H12V9H13V10H14V4H15V11H14V12H13V11H12V10H11V11H10V12H9V11H8Z"/>
-  </g>
+  <path fill="#7fe0a8" fill-rule="evenodd" d="M8 1.42L9.82 6H14.86L10.91 9.13 12.36 14 8 11.18 3.64 14 5.09 9.13 1.14 6H6.18Z M6.27 6.52H7.96L9.96 8.52 7.96 10.52H6.27L8.27 8.52Z"/>
 </svg>
